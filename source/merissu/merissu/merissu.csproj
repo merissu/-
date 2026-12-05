@@ -1,544 +1,80 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+
+<Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{C81CC3F7-25B9-4831-B34C-A4DE4C54D71B}</ProjectGuid>
+    <!-- RimWorld 1.7 -->
+    <TargetFramework>net10.0</TargetFramework>
+
+    <!-- 保留原来的 C# 7.3 -->
+    <LangVersion>7.3</LangVersion>
+
     <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>merissu</RootNamespace>
     <AssemblyName>merissu</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
+
+    <!-- 保留原来的 AssemblyInfo.cs -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+
+    <!-- 自动包含项目文件夹下的所有 C# 文件 -->
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+
+    <!-- 输出到 Mod/1.7/Assemblies -->
+    <OutputPath>$(MSBuildThisFileDirectory)..\..\..\1.7\Assemblies\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>embedded</DebugType>
     <Deterministic>true</Deterministic>
+
+    <!-- 游戏安装目录：按照原项目的五级相对路径 -->
+    <RimWorldDir>$(MSBuildThisFileDirectory)..\..\..\..\..</RimWorldDir>
+
+    <!-- Harmony 1.7 -->
+    <HarmonyDir>$(MSBuildThisFileDirectory)..\..\..\..\..\..\..\workshop\content\294100\2009463077\1.7\Assemblies</HarmonyDir>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>..\..\..\Assemblies\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>none</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
+
+  <!-- RimWorld 1.7 游戏程序集 -->
   <ItemGroup>
-    <Reference Include="0Harmony">
-      <HintPath>..\..\..\..\..\..\..\workshop\content\294100\2009463077\1.6\Assemblies\0Harmony.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
+
     <Reference Include="Assembly-CSharp">
-      <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <HintPath>..\..\..\..\..\Assembly-CSharp.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="HarmonyMod, Version=2.4.2.0, Culture=neutral, processorArchitecture=AMD64">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\..\..\..\workshop\content\294100\2009463077\1.6\Assemblies\HarmonyMod.dll</HintPath>
-      <Private>False</Private>
+
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldDir)\UnityStubs.dll</HintPath>
+      <Private>false</Private>
     </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Net.Http" />
-    <Reference Include="System.Xml" />
-    <Reference Include="UnityEngine">
-      <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\UnityEngine.dll</HintPath>
-      <Private>False</Private>
+
+    <Reference Include="Waylith">
+      <HintPath>$(RimWorldDir)\Waylith.dll</HintPath>
+      <Private>false</Private>
     </Reference>
-    <Reference Include="UnityEngine.AssetBundleModule">
-      <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\UnityEngine.AssetBundleModule.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.AudioModule">
-      <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\UnityEngine.AudioModule.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.CoreModule">
-      <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.IMGUIModule">
-      <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.TextCoreFontEngineModule">
-      <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\UnityEngine.TextCoreFontEngineModule.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.TextCoreTextEngineModule">
-      <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\UnityEngine.TextCoreTextEngineModule.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.TextRenderingModule">
-      <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.UI">
-      <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\UnityEngine.UI.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
+
   </ItemGroup>
+
+  <!-- Harmony 3.0 -->
   <ItemGroup>
-    <Compile Include="9music\HediffComp_LightballOnDance.cs" />
-    <Compile Include="ce兼容\CE_MaoyuDashCompat.cs" />
-    <Compile Include="CompProperties_RefuelableGraphicAndGlow.cs" />
-    <Compile Include="七曜法典攻击相关\AttackMode_CondensedBubble.cs" />
-    <Compile Include="七曜法典攻击相关\AttackMode_DoyouSpear.cs" />
-    <Compile Include="七曜法典攻击相关\AttackMode_FallSlasher.cs" />
-    <Compile Include="七曜法典攻击相关\AutumnBladeGraphics.cs" />
-    <Compile Include="七曜法典攻击相关\AutumnEdgeGraphics.cs" />
-    <Compile Include="七曜法典攻击相关\FireballGraphics.cs" />
-    <Compile Include="七曜法典攻击相关\GiantFireball.cs" />
-    <Compile Include="七曜法典攻击相关\Projectile_FireMistSpray.cs" />
-    <Compile Include="七曜法典攻击相关\Projectile_WaterJadePiercing.cs" />
-    <Compile Include="七曜法典攻击相关\Verb_RandomElementalShoot.cs" />
-    <Compile Include="七曜法典攻击相关\WindBulletGraphics.cs" />
-    <Compile Include="伊吹瓢\Ability_superalcohol.cs" />
-    <Compile Include="伊吹瓢\CompProperties_SuikaGourd.cs" />
-    <Compile Include="伊吹瓢\Patch_SatisfyChemicalNeed_DrugValidator.cs" />
-    <Compile Include="八卦炉攻击类\CompProperties_ToggleHakkeroMode .cs" />
-    <Compile Include="八卦炉攻击类\HakkeroCode.cs" />
-    <Compile Include="八卦炉攻击类\Verb_HakkeroRandomShoot.cs" />
-    <Compile Include="八卦炉攻击类\Verb_ShootHakkeroLaser.cs" />
-    <Compile Include="子弹特效补全\CompButterflyDeathBurst.cs" />
-    <Compile Include="子弹特效补全\CompProperties_ProjectileTrail.cs" />
-    <Compile Include="子弹特效补全\Comp_GateShockwave.cs" />
-    <Compile Include="子弹特效补全\Mote_ButterflyPetal.cs" />
-    <Compile Include="子弹特效补全\Thing_BulletGateShockwave .cs" />
-    <Compile Include="御币攻击相关\AttackMode_BindingFormation.cs" />
-    <Compile Include="御币攻击相关\AttackMode_GoheiDelayedOrbit.cs" />
-    <Compile Include="御币攻击相关\AttackMode_GoheiDelayedOrbitSpread.cs" />
-    <Compile Include="御币攻击相关\AttackMode_GoheiPenetratingSpread.cs" />
-    <Compile Include="御币攻击相关\AttackMode_VigilanceFormation .cs" />
-    <Compile Include="御币攻击相关\DelayedFormationSpawner .cs" />
-    <Compile Include="御币攻击相关\GoheiAttackModes.cs" />
-    <Compile Include="御币攻击相关\Mote_OneShotFade.cs" />
-    <Compile Include="御币攻击相关\Mote_PenetratingTrail.cs" />
-    <Compile Include="御币攻击相关\Mote_REIMU_DelayedSpreadTalisman .cs" />
-    <Compile Include="御币攻击相关\Mote_REIMU_DelayedTalisman.cs" />
-    <Compile Include="御币攻击相关\Mote_VigilanceOrb .cs" />
-    <Compile Include="御币攻击相关\Mote_VigilanceShockwave .cs" />
-    <Compile Include="御币攻击相关\Projectile_PenetratingFrameDamage.cs" />
-    <Compile Include="御币攻击相关\Projectile_SpinningTalisman.cs" />
-    <Compile Include="御币攻击相关\Projectile_SpreadTalisman.cs" />
-    <Compile Include="御币攻击相关\Thing_BindingFormationController.cs" />
-    <Compile Include="御币攻击相关\Thing_BindingFormationNode.cs" />
-    <Compile Include="御币攻击相关\Verb_GoheiRandomShoot.cs" />
-    <Compile Include="御币攻击相关\VigilanceFormationGraphics.cs" />
-    <Compile Include="星熊杯\CompProperties_YugiCup.cs" />
-    <Compile Include="星熊杯\CompYugiCup.cs" />
-    <Compile Include="星熊杯\HediffCompProperties_DaiginjoController .cs" />
-    <Compile Include="月兔波动枪\AttackMode_WaveGunCharged.cs" />
-    <Compile Include="月兔波动枪\HediffCompProperties_RemoveMentalState.cs" />
-    <Compile Include="月兔波动枪\AttackMode_MoonRabbitBurstSpread.cs" />
-    <Compile Include="月兔波动枪\Verb_MoonRabbitRandomShoot.cs" />
-    <Compile Include="月虹市场\Apparel_Doorbehind.cs" />
-    <Compile Include="射击模式STG\hitbox.cs" />
-    <Compile Include="射击模式STG\STGHarmonyPatch.cs" />
-    <Compile Include="射击模式STG\PC_UI.cs" />
-    <Compile Include="射击模式STG\STGcamera.cs" />
-    <Compile Include="射击模式STG\PC_Combat.cs" />
-    <Compile Include="HakkeroGraphicPatch.cs" />
-    <Compile Include="射击模式STG\PC_Movement.cs" />
-    <Compile Include="射击模式STG\State.cs" />
-    <Compile Include="射击模式STG\PC.cs" />
-    <Compile Include="射击模式STG\STGKeyDefOf.cs" />
-    <Compile Include="射击模式STG\ManualControlManager.cs" />
-    <Compile Include="温泉水和酒系列\CompProperties_GetHotSpringWater.cs" />
-    <Compile Include="温泉水和酒系列\JobDriver_CollectHotSpringWater.cs" />
-    <Compile Include="灵力\灵力飞行\FlightCompatUtility.cs" />
-    <Compile Include="灵力\灵力飞行\HediffCompProperties_SpiritualFlightToggle.cs" />
-    <Compile Include="符卡系列\flandrecard\Ability_FourOfAKind.cs" />
-    <Compile Include="符卡系列\GateDemonRealm\GateDemonRealm.cs" />
-    <Compile Include="符卡系列\JellyfishPrincess\CE_Compat_Jellyfish.cs" />
-    <Compile Include="符卡系列\JellyfishPrincess\HediffCompProperties_JellyfishPrincess.cs" />
-    <Compile Include="符卡系列\MamizouSanctions\Ability_MamizouSanctions.cs" />
-    <Compile Include="符卡系列\MamizouSanctions\MamizouSmokeProjectile.cs" />
-    <Compile Include="符卡系列\MamizouSanctions\MamizouTransformData.cs" />
-    <Compile Include="符卡系列\NoachianDeluge\CompDestroySpawnMote.cs" />
-    <Compile Include="符卡系列\NoachianDeluge\CompProperties_ExtinguishFire.cs" />
-    <Compile Include="符卡系列\NoachianDeluge\Mote_BulletDestroyFade.cs" />
-    <Compile Include="符卡系列\Photosynthesis\HediffCompProperties_Photosynthesis.cs" />
-    <Compile Include="符卡系列\tenshicard\FlightHeightPatches.cs" />
-    <Compile Include="符卡系列\tenshicard\HarmonyPatch_HideHeldWeapon.cs" />
-    <Compile Include="符卡系列\tenshicard\HediffComp_TenshiFlight.cs" />
-    <Compile Include="符卡系列\tenshicard\Skyfaller_TenshiStone .cs" />
-    <Compile Include="符卡系列\tenshicard\TenshiFlightPatches.cs" />
-    <Compile Include="符卡系列\tenshicard\TenshiSwordNode.cs" />
-    <Compile Include="符卡系列\udongecard\HediffCompProperties_InfraredMoonEffect.cs" />
-    <Compile Include="符卡系列\youmucard\YoumuHarmonyInit.cs" />
-    <Compile Include="符卡系列\youmucard\YoumuRapidSlashVisualState.cs" />
-    <Compile Include="告春精\IncidentWorker_ZayuLily.cs" />
-    <Compile Include="告春精\CompProperties_FlowerTrail .cs" />
-    <Compile Include="告春精\DanmakuExtension.cs" />
-    <Compile Include="灵异珠系列\CompProperties_Sealable.cs" />
-    <Compile Include="符卡系列\Yukari\GapEmergencyTeleport.cs" />
-    <Compile Include="符卡系列\Yukari\GapTeleportInvulnerability.cs" />
-    <Compile Include="符卡系列\yuyuko\GhostButterfly_FX.cs" />
-    <Compile Include="能力后加音效的通用组件\CompProperties_AbilityPlaySound.cs" />
-    <Compile Include="袭击毛玉\JobGiver_MaoyuHitAndRun.cs" />
-    <Compile Include="袭击毛玉\CompAbilityEffect_MaoyuDashHit .cs" />
-    <Compile Include="月虹市场事件和袭击ai\Merissu_AI_System.cs" />
-    <Compile Include="近战系统\CompProperties_ComboMelee.cs" />
-    <Compile Include="阴阳玉敌人\CompProperties_YinYangRotatingGraphicPurple.cs" />
-    <Compile Include="阴阳玉敌人\CompProperties_YinYangRotatingGraphicblue.cs" />
-    <Compile Include="阴阳玉敌人\CompProperties_YinYangRotatingGraphicgreen.cs" />
-    <Compile Include="CompUseEffect_DropThing.cs" />
-    <Compile Include="月虹商队对话\Dialog_ThreeCardMonte.cs" />
-    <Compile Include="月虹商队对话\DialogueNodeDef.cs" />
-    <Compile Include="月虹商队对话\TradeDialogueTree.cs" />
-    <Compile Include="月虹商队对话\TradeCardUtility.cs" />
-    <Compile Include="月虹商队对话\DialogueModels.cs" />
-    <Compile Include="月虹商队对话\Dialog_TradeTalk.cs" />
-    <Compile Include="月虹商队对话\Dialog_CardSelection.cs" />
-    <Compile Include="月虹市场事件和袭击ai\CompProperties_UseEffect_TriggerRaidWithLock.cs" />
-    <Compile Include="月虹市场事件和袭击ai\CompUseEffect_TriggerRaidWithUnlock.cs" />
-    <Compile Include="阴阳玉敌人\JobGiver_YinYangFirebeam.cs" />
-    <Compile Include="阴阳玉敌人\Comp_YinYangRotatingGraphic.cs" />
-    <Compile Include="阴阳玉敌人\DeathActionWorker_YinYangJadeDie.cs" />
-    <Compile Include="月虹市场事件和袭击ai\IncidentWorker_CustomRaid.cs" />
-    <Compile Include="阴阳玉敌人\YinYangJade.cs" />
-    <Compile Include="月虹市场\Ability_BribingYama.cs" />
-    <Compile Include="CompProperties_UseEffect_TriggerIncident.cs" />
-    <Compile Include="月虹商队对话\Dialog_MoonbowMarket.cs" />
-    <Compile Include="月虹市场事件和袭击ai\IncidentWorker_FiveCaravans.cs" />
-    <Compile Include="月虹市场事件和袭击ai\JobDriver_GotoMoonbowMarket.cs" />
-    <Compile Include="月虹市场事件和袭击ai\Patch_Pawn_SpecialTradeOption.cs" />
-    <Compile Include="月虹市场\Ability_WheatRice.cs" />
-    <Compile Include="月虹市场\Ability_SunUnderground.cs" />
-    <Compile Include="月虹市场\sublimemajesty.cs" />
-    <Compile Include="月虹市场\Thing_SublimeMajesty.cs" />
-    <Compile Include="月虹市场\Ability_MadMoon.cs" />
-    <Compile Include="月虹市场\Ability_Patiencestone.cs" />
-    <Compile Include="月虹市场\HediffCompProperties_CentipedeLogic.cs" />
-    <Compile Include="月虹市场\HediffComp_StrengthenKsitigarbha.cs" />
-    <Compile Include="月虹市场\HediffComp_SpiritualGain.cs" />
-    <Compile Include="月虹市场\HediffComp_KaguyaSecret.cs" />
-    <Compile Include="Patch_MaterialPool_WindFix.cs" />
-    <Compile Include="绀珠药\MaintainDeathRefusal.cs" />
-    <Compile Include="月虹市场\HediffComp_AyaRedGhost.cs" />
-    <Compile Include="月虹市场\HediffCompProperties_FrogAura.cs" />
-    <Compile Include="月虹市场\HediffComp_ExplodeOnDeath.cs" />
-    <Compile Include="月虹市场\HediffCompProperties_LuckyRabbitFoot.cs" />
-    <Compile Include="月虹市场\HediffComp_StatusLink.cs" />
-    <Compile Include="月虹市场\HediffCompProperties_MiserLogic.cs" />
-    <Compile Include="月虹市场\HediffCompProperties_AnnnoyingUFO.cs" />
-    <Compile Include="月虹市场\Thing_AnnnoyingUFO.cs" />
-    <Compile Include="月虹市场\HediffCompProperties_IceFairy.cs" />
-    <Compile Include="月虹市场\Thing_IceFairy.cs" />
-    <Compile Include="月虹市场\HediffComp_Shanghai.cs" />
-    <Compile Include="月虹市场\Thing_ShanghaiDoll.cs" />
-    <Compile Include="月虹市场\HediffComp_TrackMaidKnife.cs" />
-    <Compile Include="月虹市场\Projectile_TrackKnife.cs" />
-    <Compile Include="月虹市场\MaidKnifeOrb.cs" />
-    <Compile Include="月虹市场\HediffCompProperties_MiniHakkerored.cs" />
-    <Compile Include="月虹市场\Projectile_Missile.cs" />
-    <Compile Include="月虹市场\Thing_StarlightOrbRed_Follower.cs" />
-    <Compile Include="月虹市场\HediffComp_MiniHakkero.cs" />
-    <Compile Include="月虹市场\Thing_StarlightOrb_Follower.cs" />
-    <Compile Include="月虹市场\HediffComp_ReimuJade.cs" />
-    <Compile Include="月虹市场\Projectile_HomingTalisman.cs" />
-    <Compile Include="月虹市场\Thing_ReimuJade.cs" />
-    <Compile Include="灵力\HediffComp_SpiritualPowerHeal.cs" />
-    <Compile Include="灵力\HediffComp_AddSeverityOnKill.cs" />
-    <Compile Include="灵力\Hediff_SpiritualPower.cs" />
-    <Compile Include="灵力\Gizmo_SpiritualPowerStatus.cs" />
-    <Compile Include="月虹市场\CompProperties_SpawnSilver.cs" />
-    <Compile Include="符卡和残机以及显示\TouhouStatusComp.cs" />
-    <Compile Include="GameStart.cs" />
-    <Compile Include="符卡和残机以及显示\HediffCompProperties_AlphaPulse.cs" />
-    <Compile Include="符卡和残机以及显示\Hediff_LifeCard.cs" />
-    <Compile Include="SYS刀鞘\SYS_Components.cs" />
-    <Compile Include="SYS刀鞘\SYS_Core.cs" />
-    <Compile Include="SYS刀鞘\SYS_HarmonyPatches.cs" />
-    <Compile Include="WanbaoHammer\CompAbilityEffect_TransmuteToSilver.cs" />
-    <Compile Include="WanbaoHammer\CompAbilityEffect_UpgradeQuality.cs" />
-    <Compile Include="WanbaoHammer\MerissuDefOf.cs" />
-    <Compile Include="WanbaoHammer\CompAbilityEffect_RepairFull.cs" />
-    <Compile Include="TenshiRandomWeather\HediffComp_ScorchingBurn.cs" />
-    <Compile Include="TenshiRandomWeather\ScorchingSunVisualController.cs" />
-    <Compile Include="TenshiRandomWeather\HediffComp_DamageOnDowned.cs" />
-    <Compile Include="TenshiRandomWeather\DiamondDustEffectController.cs" />
-    <Compile Include="goheifly\Patch_KeepFlyingOnJob.cs" />
-    <Compile Include="goheifly\PawnFlightUtility.cs" />
-    <Compile Include="TenshiRandomWeather\HediffComp_NowindHeal.cs" />
-    <Compile Include="TenshiRandomWeather\KawamuraEffectController.cs" />
-    <Compile Include="TenshiRandomWeather\HediffCompProperties_RandomTeleport.cs" />
-    <Compile Include="TenshiRandomWeather\Hediff_Qinglan.cs" />
-    <Compile Include="TenshiRandomWeather\HediffComp_Sunshower.cs" />
-    <Compile Include="TenshiRandomWeather\HediffComp_MagicSnow.cs" />
-    <Compile Include="TenshiRandomWeather\HediffComp_HailLogic.cs" />
-    <Compile Include="TenshiRandomWeather\HediffComp_Yuntian.cs" />
-    <Compile Include="TenshiRandomWeather\HighClearSkyFlightUtil.cs" />
-    <Compile Include="TenshiRandomWeather\CompAbilityEffect_RandomWeather.cs" />
-    <Compile Include="CompPlantable_touhou.cs" />
-    <Compile Include="DragonStar\CompProperties_DragonStarEffect.cs" />
-    <Compile Include="绯想天则道具卡\CompUseEffect_OvernightMoney.cs" />
-    <Compile Include="符卡系列\flandrecard\BloodyCatastrophe.cs" />
-    <Compile Include="DoremySleepingPillow\CompProperties_DoremySleepingPillow.cs" />
-    <Compile Include="符卡系列\flandrecard\CompAbilityEffect_Spawner.cs" />
-    <Compile Include="符卡系列\flandrecard\HediffCompsProperties_FourOfAKindVanish.cs" />
-    <Compile Include="DoremySleepingPillow\PlaceWorker_OnBed.cs" />
-    <Compile Include="DragonStar\HediffCompProperties_NoHitStagger.cs" />
-    <Compile Include="DragonStar\HediffCompProperties_RainbowCycle.cs" />
-    <Compile Include="ThreeHeavenlyDrops\HediffCompProperties_HeavenlyRainbow.cs" />
-    <Compile Include="ThreeHeavenlyDrops\HediffCompProperties_ThreeHeavenlyVisuals.cs" />
-    <Compile Include="绯想天则道具卡\HediffComp_MagicKnockback.cs" />
-    <Compile Include="绯想天则道具卡\HediffComp_MagicPotionVisuals.cs" />
-    <Compile Include="绯想天则道具卡\HediffCompProperties_LevelUpVisuals.cs" />
-    <Compile Include="ThreeHeavenlyDrops\Hediff_ThreeHeavenlyDrops.cs" />
-    <Compile Include="绯想天则道具卡\tengufan.cs" />
-    <Compile Include="TenshiRandomWeather\TyphoonEffectController.cs" />
-    <Compile Include="符卡系列\utsuhocard\NuclearControlRod.cs" />
-    <Compile Include="符卡系列\utsuhocard\NuclearWeaponLogic.cs" />
-    <Compile Include="符卡系列\remiliacard\GameCondition_RedMist.cs" />
-    <Compile Include="符卡系列\remiliacard\RedMagic.cs" />
-    <Compile Include="符卡系列\remiliacard\HediffCompProperties_Vampire.cs" />
-    <Compile Include="符卡系列\remiliacard\Ability_ScarletDevil.cs" />
-    <Compile Include="符卡系列\remiliacard\Ability_SpeartheGungnir.cs" />
-    <Compile Include="符卡系列\remiliacard\remiliacard.cs" />
-    <Compile Include="符卡系列\flandrecard\Verb_Catadioptric.cs" />
-    <Compile Include="TenshiRandomWeather\WeatherEffectController.cs" />
-    <Compile Include="TenshiRandomWeather\WeatherBackdrop_OdysseyStyle.cs" />
-    <Compile Include="TenshiRandomWeather\WeatherOverlay_HailFast .cs" />
-    <Compile Include="TenshiRandomWeather\WeatherVisualSettingsExtension.cs" />
-    <Compile Include="TenshiRandomWeather\WindrainEffectController.cs" />
-    <Compile Include="TenshiRandomWeather\WeatherBackdropScroller.cs" />
-    <Compile Include="TenshiRandomWeather\WeatherOverlay_Nowind.cs" />
-    <Compile Include="TenshiRandomWeather\YellowsandEffectController.cs" />
-    <Compile Include="WanbaoHammer\WorkGiver_RepairWithWanbao .cs" />
-    <Compile Include="符卡系列\Yukari\Ability_Turnenemiesintofriends.cs" />
-    <Compile Include="符卡系列\Yukari\Ability_Trainbomb.cs" />
-    <Compile Include="符卡系列\Yukari\AbilityYukaridisappearance.cs" />
-    <Compile Include="符卡系列\Yukari\Yukaridisappearance.cs" />
-    <Compile Include="符卡系列\Yukari\fourfoldbarrier.cs" />
-    <Compile Include="符卡系列\Yukari\Yukaricard.cs" />
-    <Compile Include="符卡系列\Yukari\CompAbilityEffect_Gap.cs" />
-    <Compile Include="CompEquippableMultiAbility.cs" />
-    <Compile Include="CompProperties_EquippableMultiAbility.cs" />
-    <Compile Include="符卡系列\YuukaUmbrella\YuukaUmbrellaSettings.cs" />
-    <Compile Include="符卡系列\yuyuko\Ability_ResurrectionButterfly.cs" />
-    <Compile Include="符卡系列\yuyuko\ResurrectionButterfly_FanEffect.cs" />
-    <Compile Include="符卡系列\yuyuko\yuyukoResurrectionButterfly.cs" />
-    <Compile Include="符卡系列\yuyuko\GhostButterfly.cs" />
-    <Compile Include="符卡系列\yuyuko\Ability_DeadButterfly.cs" />
-    <Compile Include="符卡系列\yuyuko\gotodie.cs" />
-    <Compile Include="符卡系列\yuyuko\HediffCompProperties_GhostCountdown.cs" />
-    <Compile Include="符卡系列\yuyuko\Verb_DeathButterfliesVolley.cs" />
-    <Compile Include="符卡系列\youmucard\Ability_youmulastspell.cs" />
-    <Compile Include="符卡系列\youmucard\CompProperties_YoumuRapidSlash.cs" />
-    <Compile Include="符卡系列\youmucard\SakuraFlash.cs" />
-    <Compile Include="符卡系列\youmucard\Ability_YoumuClone.cs" />
-    <Compile Include="符卡系列\youmucard\Ability_Youmuparry.cs" />
-    <Compile Include="符卡系列\AbyssNova\Ability_AbyssNova.cs" />
-    <Compile Include="符卡系列\AbyssNova\AbyssNovaUIController.cs" />
-    <Compile Include="koishi\CompProperties_AbilityTeleportBackstab.cs" />
-    <Compile Include="koishi\Id.cs" />
-    <Compile Include="koishi\satorieye.cs" />
-    <Compile Include="符卡系列\youmucard\Projectile_YoumuParry.cs" />
-    <Compile Include="符卡系列\SubterraneanSun\Ability_SubterraneanSun.cs" />
-    <Compile Include="符卡系列\SubterraneanSun\Thing_SubterraneanSun.cs" />
-    <Compile Include="koishi\SuperEgo.cs" />
-    <Compile Include="符卡系列\utsuhocard\Ability_FixedStar.cs" />
-    <Compile Include="符卡系列\MegaFlare\Ability_MegaFlare.cs" />
-    <Compile Include="符卡系列\MegaFlare\Thing_MegaFlareWarmup .cs" />
-    <Compile Include="符卡系列\utsuhocard\Thing_StarlightLaserBeam.cs" />
-    <Compile Include="符卡系列\utsuhocard\Thing_StarlightLaserParticle.cs" />
-    <Compile Include="符卡系列\utsuhocard\utsuhocard.cs" />
-    <Compile Include="符卡系列\utsuhocard\Verb_ShootStarlightLaser.cs" />
-    <Compile Include="符卡系列\youmucard\Youmucard.cs" />
-    <Compile Include="符卡系列\YuukaUmbrella\Ability_FlowerLand.cs" />
-    <Compile Include="符卡系列\YuukaUmbrella\Ability_Inanimate.cs" />
-    <Compile Include="符卡系列\YuukaUmbrella\Ability_InanimateDream.cs" />
-    <Compile Include="符卡系列\YuukaUmbrella\CompAbilityEffect_Sunflowerraise.cs" />
-    <Compile Include="符卡系列\YuukaUmbrella\CompProperties_YuukaUmbrella.cs" />
-    <Compile Include="符卡系列\YuukaUmbrella\FlowerBullets.cs" />
-    <Compile Include="Hisouten\Ability_Hisouten.cs" />
-    <Compile Include="Hisouten\Ability_TenshiLastSpell.cs" />
-    <Compile Include="Hisouten\Mote_HisoutenAnimated.cs" />
-    <Compile Include="符卡系列\YuukaUmbrella\InanimateLaser.cs" />
-    <Compile Include="符卡系列\YuukaUmbrella\SleepingTerror.cs" />
-    <Compile Include="符卡系列\tenshicard\JobDriver_WildlyStrikes.cs" />
-    <Compile Include="符卡系列\tenshicard\HediffComp_SpawningMote.cs" />
-    <Compile Include="符卡系列\tenshicard\Ability_UniverseQuake.cs" />
-    <Compile Include="符卡系列\NightFogPhantomKiller\Ability_NightFogPhantomKiller.cs" />
-    <Compile Include="符卡系列\EternalMeek\Ability_EternalMeek.cs" />
-    <Compile Include="符卡系列\udongecard\LunaticRedEyes\Ability_LunaticRedEyes.cs" />
-    <Compile Include="符卡系列\udongecard\CorollaVision\Ability_CorollaVision.cs" />
-    <Compile Include="符卡系列\udongecard\CorollaVision\Thing_CorollaVisionRing.cs" />
-    <Compile Include="符卡系列\udongecard\CorollaVision\Thing_CorollaVisionTrail.cs" />
-    <Compile Include="符卡系列\udongecard\LunaticRedEyes\Thing_LunaticRedEyesEmitter.cs" />
-    <Compile Include="符卡系列\udongecard\LunaticRedEyes\Thing_LunaticRedEyesWave.cs" />
-    <Compile Include="符卡系列\PrivateSquare\SakuyaPrivateSquare.cs" />
-    <Compile Include="符卡系列\tenshicard\Tenshicard.cs" />
-    <Compile Include="符卡系列\theworld\SakuyaCard.cs" />
-    <Compile Include="符卡系列\theworld\SakuyaTheWorld.cs" />
-    <Compile Include="符卡系列\EternalMeek\Thing_EternalMeekEmitter.cs" />
-    <Compile Include="符卡系列\NightFogPhantomKiller\Thing_NightFogKnifeBlade.cs" />
-    <Compile Include="符卡系列\NightFogPhantomKiller\Thing_NightFogKnifeController.cs" />
-    <Compile Include="符卡系列\tenshicard\WildlyStrikes.cs" />
-    <Compile Include="Hisouten\Thing_HisoutenLaser.cs" />
-    <Compile Include="符卡系列\udongecard\XWave\AbilityWorker_XWave .cs" />
-    <Compile Include="符卡系列\udongecard\XWave\Thing_XWaveEffect.cs" />
-    <Compile Include="符卡系列\udongecard\XWave\Thing_XWaveLaser.cs" />
-    <Compile Include="符卡系列\udongecard\XWave\Thing_XWaveRing.cs" />
-    <Compile Include="符卡系列\udongecard\Ability_udongecard.cs" />
-    <Compile Include="符卡系列\udongecard\Ability_InfraredMoon.cs" />
-    <Compile Include="符卡系列\FinalMasterSpark\Ability_FinalMasterSpark .cs" />
-    <Compile Include="符卡系列\MasterSpark\Ability_MasterSpark .cs" />
-    <Compile Include="符卡系列\StarlightTyphoon\Ability_StarlightTyphoon .cs" />
-    <Compile Include="符卡系列\MilkyWay\Ability_MilkyWay.cs" />
-    <Compile Include="符卡系列\MilkyWay\DanmakuBullet_Spinning.cs" />
-    <Compile Include="符卡系列\Hiziri\Ability_HiziriPower.cs" />
-    <Compile Include="HakureiShield\CompProperties_HakureiShield .cs" />
-    <Compile Include="HakureiShield\Comp_HakureiShield .cs" />
-    <Compile Include="Hakkero\MeshMaker_Fan.cs" />
-    <Compile Include="Hakkero\Projectile_HakkeroFlame.cs" />
-    <Compile Include="符卡系列\MilkyWay\MarisaCard.cs" />
-    <Compile Include="符卡系列\SagesStone\Ability_SagesStone.cs" />
-    <Compile Include="符卡系列\SatelliteHimawari\Ability_SatelliteHimawari.cs" />
-    <Compile Include="符卡系列\RoyalFlare\Ability_RoyalFlare.cs" />
-    <Compile Include="符卡系列\SatelliteHimawari\SatelliteHimawariEmitter.cs" />
-    <Compile Include="符卡系列\SatelliteHimawari\SatelliteThing.cs" />
-    <Compile Include="符卡系列\StarlightTyphoon\StarlightLaserDrawer.cs" />
-    <Compile Include="符卡系列\StElmoPillar\Ability_StElmoPillar .cs" />
-    <Compile Include="符卡系列\NoachianDeluge\Ability_NoachianDeluge.cs" />
-    <Compile Include="符卡系列\ElementalHarvester\Ability_ElementalHarvester.cs" />
-    <Compile Include="符卡系列\StElmoPillar\Projectile_StElmoFireball .cs" />
-    <Compile Include="符卡系列\SevenElementalMagic\CompProperties_WearerHediff .cs" />
-    <Compile Include="符卡系列\SevenElementalMagic\Comp_WearerHediff .cs" />
-    <Compile Include="符卡系列\DreamHeavenly\Ability_DreamHeavenly.cs" />
-    <Compile Include="符卡系列\DreamHeavenly\DanmakuBullet.cs" />
-    <Compile Include="符卡系列\DreamHeavenly\DreamHeavenlyEmitter.cs" />
-    <Compile Include="符卡系列\EightDragonSlayerArray\Ability_EightDragonSlayerArray.cs" />
-    <Compile Include="符卡系列\EightDragonSlayerArray\HediffComp_DisableMove.cs" />
-    <Compile Include="符卡系列\EightDragonSlayerArray\Thing_EightDragonSlayerArray.cs" />
-    <Compile Include="符卡系列\DreamHeavenly\RingShockwave.cs" />
-    <Compile Include="符卡系列\SevenElementalMagic\HediffCompProperties_AddSeverityToOther .cs" />
-    <Compile Include="符卡系列\SevenElementalMagic\HediffComp_AddSeverityToOther .cs" />
-    <Compile Include="符卡系列\SevenElementalMagic\Ability_AddHediff.cs" />
-    <Compile Include="符卡系列\ElementalHarvester\Thing_ElementalHarvester.cs" />
-    <Compile Include="符卡系列\NoachianDeluge\Thing_NoachianDelugeEmitter.cs" />
-    <Compile Include="符卡系列\StElmoPillar\Thing_StElmoFirePillar .cs" />
-    <Compile Include="符卡系列\RoyalFlare\Thing_RoyalFlareConeLight.cs" />
-    <Compile Include="符卡系列\RoyalFlare\Thing_RoyalFlareConeLightReverse .cs" />
-    <Compile Include="符卡系列\RoyalFlare\Thing_RoyalFlareController.cs" />
-    <Compile Include="符卡系列\RoyalFlare\Thing_RoyalFlareRangeIndicator .cs" />
-    <Compile Include="符卡系列\RoyalFlare\Thing_RoyalFlareShockwave.cs" />
-    <Compile Include="符卡系列\RoyalFlare\Thing_RoyalFlareShockwaveEmitter.cs" />
-    <Compile Include="符卡系列\RoyalFlare\Thing_RoyalFlareShockwaveParticle .cs" />
-    <Compile Include="符卡系列\RoyalFlare\Thing_RoyalFlareSun.cs" />
-    <Compile Include="符卡系列\RoyalFlare\Thing_RoyalFlareSunParticle .cs" />
-    <Compile Include="符卡系列\SagesStone\Thing_SagesStone.cs" />
-    <Compile Include="符卡系列\SagesStone\Thing_SagesStoneOrbitController.cs" />
-    <Compile Include="Hakkero\Verb_HakkeroFlameArc.cs" />
-    <Compile Include="符卡系列\MilkyWay\Thing_MilkyWayEmitter.cs" />
-    <Compile Include="符卡系列\StarlightTyphoon\Thing_StarlightOrb.cs" />
-    <Compile Include="符卡系列\MasterSpark\Thing_MasterSparkLaser .cs" />
-    <Compile Include="符卡系列\FinalMasterSpark\Thing_FinalMasterSparkLaser .cs" />
-    <Compile Include="符卡系列\YinYangFlyingBirdWell\Ability_YinYangFlyingBirdWell.cs" />
-    <Compile Include="符卡系列\YinYangFlyingBirdWell\CompProperties_YinYangOrb.cs" />
-    <Compile Include="符卡系列\YinYangFlyingBirdWell\Comp_YinYangOrb.cs" />
-    <Compile Include="LittleHakureiEnchantment\CompProperties_ShieldRadiusControl.cs" />
-    <Compile Include="LittleHakureiEnchantment\Comp_ShieldRadiusControl.cs" />
-    <Compile Include="符卡系列\reimucard\Ability_DreamSeal.cs" />
-    <Compile Include="符卡系列\reimucard\DreamSealOrb.cs" />
-    <Compile Include="符卡系列\reimucard\Projectile_DreamSeal.cs" />
-    <Compile Include="符卡系列\reimucard\Ability_ReimuCard.cs" />
-    <Compile Include="Kanako\JobDriver_SwitchWeather6.cs" />
-    <Compile Include="Kanako\JobDriver_SwitchWeather7.cs" />
-    <Compile Include="Kanako\JobDriver_SwitchWeather1.cs" />
-    <Compile Include="Kanako\JobDriver_SwitchWeather2.cs" />
-    <Compile Include="Kanako\JobDriver_SwitchWeather3.cs" />
-    <Compile Include="Kanako\JobDriver_SwitchWeather4.cs" />
-    <Compile Include="Kanako\JobDriver_SwitchWeather5.cs" />
-    <Compile Include="Kanako\CompProperties_SwitchWeather.cs" />
-    <Compile Include="Kanako\CompSwitchWeather.cs" />
-    <Compile Include="Minoriko\CompAbilityEffect_Minoriko.cs" />
-    <Compile Include="Minoriko\CompMinoriko.cs" />
-    <Compile Include="Minoriko\CompProperties_Minoriko.cs" />
-    <Compile Include="Minoriko\EffecterDefOf.cs" />
-    <Compile Include="GiveRandomInspiration\AbilityCompProperties_GiveRandomInspiration.cs" />
-    <Compile Include="Bayonet\CompBayonet.cs" />
-    <Compile Include="Bayonet\CompGetGizmo.cs" />
-    <Compile Include="Bayonet\CompProperties_Bayonet.cs" />
-    <Compile Include="Bayonet\CompProperties_GetGizmo.cs" />
-    <Compile Include="GiveRandomInspiration\CompAbilityEffect_GiveRandomInspiration.cs" />
-    <Compile Include="Gizom\CompProperties_Usable_CustomIcon.cs" />
-    <Compile Include="Gizom\CompUsable_CustomIcon.cs" />
-    <Compile Include="goheifly\Ability_ToggleGoheiFlight.cs" />
-    <Compile Include="goheifly\CompEquipGrantFlight.cs" />
-    <Compile Include="goheifly\CompGoheiFlight.cs" />
-    <Compile Include="goheifly\CompProperties_EquipGrantFlight.cs" />
-    <Compile Include="goheifly\CompProperties_GoheiFlight.cs" />
-    <Compile Include="Bayonet\HediffComp_Bayonet.cs" />
-    <Compile Include="Bayonet\HediffProperties_Bayonet.cs" />
-    <Compile Include="Bayonet\JobDriver_Bayonet.cs" />
-    <Compile Include="Bayonet\JobGiver_TryUseBayonet.cs" />
-    <Compile Include="9music\HediffCompProperties_PlayMusicOnce.cs" />
-    <Compile Include="9music\HediffComp_PlayMusicOnce.cs" />
-    <Compile Include="9music\HediffCompProperties_DanceOnAdd.cs" />
-    <Compile Include="9music\HediffComp_DanceOnAdd.cs" />
-    <Compile Include="butt\HediffComp_PlaySoundOnSeverity.cs" />
-    <Compile Include="butt\HediffCompProperties_PlaySoundOnSeverity.cs" />
-    <Compile Include="Minoriko\JobDefOf.cs" />
-    <Compile Include="Minoriko\JobDriver_GetMinoriko.cs" />
-    <Compile Include="penglai\HediffDefOf.cs" />
-    <Compile Include="penglai\Hediff_PengLaiMedicineDeadless.cs" />
-    <Compile Include="Rising Game\HediffCompProperties_PengLaiMedicineHeal.cs" />
-    <Compile Include="Rising Game\HediffComp_PengLaiMedicineHeal.cs" />
-    <Compile Include="touhoudie\HediffCompProperties_OnDeathTrigger.cs" />
-    <Compile Include="touhoudie\HediffComp_OnDeathTrigger.cs" />
-    <Compile Include="nodie\HediffCompProperties_Heal.cs" />
-    <Compile Include="nodie\HediffComp_Heal.cs" />
-    <Compile Include="MightierThanThousands\HediffCompProperties_MadBerserkExplosion.cs" />
-    <Compile Include="MightierThanThousands\HediffComp_MadBerserkExplosion.cs" />
-    <Compile Include="HighlyToxicBody\HediffComp_ToxicAura.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Bayonet\DefOf.cs" />
-    <Compile Include="Kanako\WeatherDefOf.cs" />
-    <Compile Include="符卡系列\YinYangFlyingBirdWell\YinYangOrb.cs" />
-    <Compile Include="符卡系列\DreamHeavenly\SmallYinYangOrb.cs" />
-    <Compile Include="符卡系列\yuyuko\yuyukobullets.cs" />
-    <Compile Include="符卡系列\yuyuko\yuyukocard.cs" />
-    <Compile Include="限制建筑数量的插件\CompProperties_LimitPerMap.cs" />
-    <Compile Include="魔法经卷\Ability_DurgaSoul.cs" />
-    <Compile Include="魔法经卷\Ability_GuangmuTianEye.cs" />
-    <Compile Include="魔法经卷\Ability_IndraThunderbolt.cs" />
-    <Compile Include="魔法经卷\Ability_superVirudhakaSword .cs" />
-    <Compile Include="魔法经卷\Ability_VirudhakaSword.cs" />
-    <Compile Include="魔法经卷\CompAbilityEffect_ShinkiRandomBuff.cs" />
-    <Compile Include="魔法经卷\CompAbilityEffect_SpawnOneShotMote.cs" />
-    <Compile Include="魔法经卷\CompProperties_SkandaFeet .cs" />
-    <Compile Include="魔法经卷\Graphic_ShinkiRecitation.cs" />
-    <Compile Include="魔法经卷\HediffComp_ConditionalGiveAbility.cs" />
-    <Compile Include="魔法经卷\HediffComp_ShinkiRegen.cs" />
-    <Compile Include="魔法经卷\HediffComp_ShinkiSpiritualRegen.cs" />
-    <Compile Include="魔法经卷\Mote_ShinkiRecitation.cs" />
-    <Compile Include="魔法经卷\superAbility_GuangmuTianEye .cs" />
-    <Compile Include="魔法经卷\superAbility_IndraThunderbolt .cs" />
-    <Compile Include="魔法经卷\SuperDurgaSoul.cs" />
-    <Compile Include="魔法经卷\SuperSkandaFeet.cs" />
-    <Compile Include="魔法经卷\Thing_GuangmuTianEyeRing.cs" />
+
+    <Reference Include="0Harmony">
+      <HintPath>$(HarmonyDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
   </ItemGroup>
-  <ItemGroup />
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+
+  <!-- Publicizer -->
   <ItemGroup>
-    <PackageReference Include="Krafs.Publicizer" Version="2.3.0" OutputItemType="Analyzer" />
-  </ItemGroup>
-  <ItemGroup>
+
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.0" OutputItemType="Analyzer" PrivateAssets="all" />
+
     <Publicize Include="Assembly-CSharp" IncludeCompilerGeneratedMembers="false" IncludeVirtualMembers="false" />
+
     <Publicize Include="Assembly-CSharp:Verse.AI.Pawn_PathFollower.CostToMoveIntoCell" />
+
   </ItemGroup>
+
 </Project>
