@@ -485,15 +485,6 @@ namespace merissu
         }
     }
 
-    [StaticConstructorOnStartup]
-    public static class MerissuGreatswordHarmony
-    {
-        static MerissuGreatswordHarmony()
-        {
-            new Harmony("merissu.greatswordreach").PatchAll();
-        }
-    }
-
     [HarmonyPatch(typeof(Pawn_JobTracker), nameof(Pawn_JobTracker.StartJob))]
     public class Patch_Pawn_JobTracker_StartJob
     {

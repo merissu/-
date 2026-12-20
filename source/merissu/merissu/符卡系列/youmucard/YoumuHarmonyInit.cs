@@ -5,16 +5,6 @@ using Verse;
 
 namespace merissu
 {
-    [StaticConstructorOnStartup]
-    public static class YoumuHarmonyInit
-    {
-        static YoumuHarmonyInit()
-        {
-            var harmony = new Harmony("merissu.youmu.rapidslash.tweener");
-            harmony.PatchAll();
-        }
-    }
-
     [HarmonyPatch(typeof(PawnTweener), "PreDrawPosCalculation")]
     public static class Patch_PawnTweener_PreDrawPosCalculation
     {

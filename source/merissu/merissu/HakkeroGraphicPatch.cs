@@ -5,17 +5,10 @@ using UnityEngine;
 
 namespace merissu
 {
-    [StaticConstructorOnStartup]
     public static class HakkeroGraphicPatch
     {
         private static Graphic graphicReady;
         private static Graphic graphicFiring;
-
-        static HakkeroGraphicPatch()
-        {
-            var harmony = new Harmony("merissu.hakkero.graphics");
-            harmony.PatchAll();
-        }
 
         [HarmonyPatch(typeof(Thing), nameof(Thing.Graphic), MethodType.Getter)]
         public static class Patch_HakkeroGraphic

@@ -400,12 +400,4 @@ namespace merissu
         }
     }
 
-    [StaticConstructorOnStartup]
-    public static class MerissuHarmony
-    {
-        static MerissuHarmony()
-        {
-            new Harmony("merissu.shieldbuildingimmunity").PatchAll();
-        }
-    }
 }

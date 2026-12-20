@@ -50,12 +50,4 @@ namespace merissu
         }
     }
 
-    [StaticConstructorOnStartup]
-    public static class TenshiFlightHarmony
-    {
-        static TenshiFlightHarmony()
-        {
-            new Harmony("merissu.tenshilastspell").PatchAll();
-        }
-    }
 }

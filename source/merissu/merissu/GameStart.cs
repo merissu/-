@@ -17,7 +17,9 @@ namespace merissu
     {
         static HarmonyEntry()
         {
-            new Harmony("touhou.merissu").PatchAll(Assembly.GetExecutingAssembly());
+            var harmony = new Harmony("touhou.merissu");
+            harmony.PatchAll(Assembly.GetExecutingAssembly());
+            ComboMeleePatches.PatchCombatExtended(harmony);
         }
     }
 }

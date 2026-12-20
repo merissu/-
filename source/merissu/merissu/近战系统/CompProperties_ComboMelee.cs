@@ -80,21 +80,17 @@ namespace merissu
         }
     }
 
-    [StaticConstructorOnStartup]
     public static class ComboMeleePatches
     {
-        static ComboMeleePatches()
+        internal static void PatchCombatExtended(Harmony harmony)
         {
-            var harmony = new Harmony("merissu.combomelee");
-            harmony.PatchAll();
-
             Type ceVerbType = AccessTools.TypeByName("CombatExtended.Verb_MeleeAttackCE");
             if (ceVerbType != null)
             {
                 MethodInfo ceTryCastShot = AccessTools.Method(ceVerbType, "TryCastShot");
                 if (ceTryCastShot != null)
                 {
-                    MethodInfo postfix = AccessTools.Method(typeof(ComboMeleePatches), "CETryCastShotPostfix");
+                    MethodInfo postfix = AccessTools.Method(typeof(ComboMeleePatches), nameof(CETryCastShotPostfix));
                     if (postfix != null)
                     {
                         harmony.Patch(ceTryCastShot, postfix: new HarmonyMethod(postfix));
