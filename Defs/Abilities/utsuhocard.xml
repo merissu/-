@@ -6,7 +6,7 @@
         <description>符卡系的技能初次使用时要进行宣言,在有效时间内再使用进行发动,虽然是一次性使用却是强力的必杀技。
 
 进行符卡宣言时要有至少一张符卡(符卡通过符咒卡牌或者灵力转化获得),宣言后可以使用三种灵乌路空的强力符卡和极其强大的Last Word</description>
-        <abilityClass>merissu.utsuhocard</abilityClass>
+        <abilityClass>merissu.Ability_UtsuhoCard</abilityClass>
         <iconPath>Abilities/utsuhocard</iconPath>
         <cooldownTicksRange>300</cooldownTicksRange>
 		<displayOrder>1</displayOrder>

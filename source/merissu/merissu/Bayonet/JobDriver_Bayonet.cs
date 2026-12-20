@@ -76,7 +76,7 @@ namespace merissu
 			yield return toil2;
 		}
 
-		private void TryExitMap()
+		private new void TryExitMap()
 		{
 			if (!job.failIfCantJoinOrCreateCaravan || RimWorld.Planet.CaravanExitMapUtility.CanExitMapAndJoinOrCreateCaravanNow(pawn))
 			{

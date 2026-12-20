@@ -3,14 +3,14 @@ using Verse;
 
 namespace merissu
 {
-    public class gotodie : Ability
+    public class Ability_Gotodie : Ability
     {
         private static readonly HediffDef FullPowerDef = DefDatabase<HediffDef>.GetNamed("FullPower");
-        public gotodie() : base()
+        public Ability_Gotodie() : base()
         {
         }
 
-        public gotodie(Pawn pawn, AbilityDef def) : base(pawn, def)
+        public Ability_Gotodie(Pawn pawn, AbilityDef def) : base(pawn, def)
         {
         }
 

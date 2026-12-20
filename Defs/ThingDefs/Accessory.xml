@@ -4160,10 +4160,10 @@ P道具是没什么用的东西对吧?让你为了那玩意儿东奔西走,这�
         </abilities>
     </HediffDef>
 
-    <AbilityDef>
+	<AbilityDef>
 		<defName>sublimemajesty</defName>
 		<label>崇高的威光</label>
-        <abilityClass>merissu.sublimemajesty</abilityClass>
+		<abilityClass>merissu.Ability_SublimeMajesty</abilityClass>
 		<description>丰聪耳神子的能力,能以执政者的气场抽掉敌弹
 
 放出执政者的气场,消除四周的敌弹并对敌人造成伤害,不需要消耗符卡</description>

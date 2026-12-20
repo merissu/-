@@ -14,7 +14,7 @@ namespace merissu
 
     public class CompUseEffect_TriggerIncident : CompUseEffect
     {
-        public CompProperties_UseEffect_TriggerIncident Props => (CompProperties_UseEffect_TriggerIncident)this.props;
+        public new CompProperties_UseEffect_TriggerIncident Props => (CompProperties_UseEffect_TriggerIncident)this.props;
 
         public override void DoEffect(Pawn usedBy)
         {

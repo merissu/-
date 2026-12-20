@@ -1211,7 +1211,7 @@
 	<ThingDef ParentName="BaseBullet">
 		<defName>Butterfly_RowA</defName>
 		<label>反魂蝶</label>
-		<thingClass>merissu.yuyukobullets</thingClass>
+		<thingClass>merissu.Bullet_Yuyuko</thingClass>
 		<graphicData>
 			<texPath>Projectiles/yuyukoBullet/ButterflyBulletA</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -1234,7 +1234,7 @@
 	<ThingDef ParentName="BaseBullet">
 		<defName>Butterfly_RowB</defName>
 		<label>反魂蝶</label>
-		<thingClass>merissu.yuyukobullets</thingClass>
+		<thingClass>merissu.Bullet_Yuyuko</thingClass>
 		<graphicData>
 			<texPath>Projectiles/yuyukoBullet/ButterflyBulletB</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -1257,7 +1257,7 @@
 	<ThingDef ParentName="BaseBullet">
 		<defName>Butterfly_RowC</defName>
 		<label>反魂蝶</label>
-		<thingClass>merissu.yuyukobullets</thingClass>
+		<thingClass>merissu.Bullet_Yuyuko</thingClass>
 		<graphicData>
 			<texPath>Projectiles/yuyukoBullet/ButterflyBulletC</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -1280,7 +1280,7 @@
 	<ThingDef ParentName="BaseBullet">
 		<defName>Butterfly_RowD</defName>
 		<label>反魂蝶</label>
-		<thingClass>merissu.yuyukobullets</thingClass>
+		<thingClass>merissu.Bullet_Yuyuko</thingClass>
 		<graphicData>
 			<texPath>Projectiles/yuyukoBullet/ButterflyBulletD</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

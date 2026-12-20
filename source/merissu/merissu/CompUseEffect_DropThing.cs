@@ -17,7 +17,7 @@ namespace merissu
 
     public class CompUseEffect_DropThing : CompUseEffect
     {
-        public CompProperties_UseEffect_DropThing Props => (CompProperties_UseEffect_DropThing)this.props;
+        public new CompProperties_UseEffect_DropThing Props => (CompProperties_UseEffect_DropThing)this.props;
 
         public override void DoEffect(Pawn usedBy)
         {

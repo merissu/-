@@ -68,10 +68,7 @@ namespace merissu
 
             IntVec3 center = owner.Position;
 
-            List<Pawn> pawnsSnapshot =
-                owner.Map.mapPawns.AllPawnsSpawned.ToList();
-
-            foreach (Pawn pawn in pawnsSnapshot)
+            foreach (Pawn pawn in owner.Map.mapPawns.AllPawnsSpawned)
             {
                 if (pawn == null) continue;
                 if (pawn == owner) continue;

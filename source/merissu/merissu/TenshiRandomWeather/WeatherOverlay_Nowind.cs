@@ -20,7 +20,8 @@ namespace merissu
         private void DrawDayOverlay()
         {
             Map map = Find.CurrentMap;
-            if (map == null || map.weatherManager.curWeather.defName != SpecialVisualWeather) return;
+            WeatherDef weather = map?.weatherManager?.curWeather;
+            if (weather == null || weather.defName != SpecialVisualWeather) return;
 
             float glowAlpha = map.skyManager.CurSkyGlow;
             if (glowAlpha <= 0.02f) return;

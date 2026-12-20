@@ -3,12 +3,12 @@ using Verse;
 
 namespace merissu
 {
-    public class yuyukocard : Ability
+    public class Ability_YuyukoCard : Ability
     {
-        public yuyukocard() : base()
+        public Ability_YuyukoCard() : base()
         {
         }
-        public yuyukocard(Pawn pawn, AbilityDef def) : base(pawn, def)
+        public Ability_YuyukoCard(Pawn pawn, AbilityDef def) : base(pawn, def)
         {
         }
 

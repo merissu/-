@@ -3,13 +3,13 @@ using Verse;
 
 namespace merissu
 {
-    public class sublimemajesty : Ability
+    public class Ability_SublimeMajesty : Ability
     {
-        public sublimemajesty() { }
+        public Ability_SublimeMajesty() { }
 
-        public sublimemajesty(Pawn pawn) : base(pawn) { }
+        public Ability_SublimeMajesty(Pawn pawn) : base(pawn) { }
 
-        public sublimemajesty(Pawn pawn, AbilityDef def) : base(pawn, def) { }
+        public Ability_SublimeMajesty(Pawn pawn, AbilityDef def) : base(pawn, def) { }
 
         public override void ExposeData()
         {

@@ -21,7 +21,8 @@ namespace merissu
         public override void GameComponentOnGUI()
         {
             Map map = Find.CurrentMap;
-            if (map == null || map.weatherManager.curWeather.defName != TargetWeatherDef) return;
+            WeatherDef weather = map?.weatherManager?.curWeather;
+            if (weather == null || weather.defName != TargetWeatherDef) return;
 
             if (scrollTex == null)
             {

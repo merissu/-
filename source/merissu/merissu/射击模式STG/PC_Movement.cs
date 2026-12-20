@@ -12,7 +12,6 @@ namespace merissu
     public partial class PC
     {
         private float moveInputDuration = 0f;
-        private bool wasSprinting = false;
         private IntVec3 prevCell = IntVec3.Invalid;
         private Vector3 _leanVelocity = Vector3.zero;
         private const float jobInterruptDelay = 0.35f;

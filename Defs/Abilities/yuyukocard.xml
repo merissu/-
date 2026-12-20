@@ -6,7 +6,7 @@
         <description>符卡系的技能初次使用时要进行宣言,在有效时间内再使用进行发动,虽然是一次性使用却是强力的必杀技。
 
 进行符卡宣言时要有至少一张符卡(符卡通过符咒卡牌或者灵力转化获得),宣言后可以使用三种幽幽子的强力符卡和极其强大的Last Word</description>
-        <abilityClass>merissu.yuyukocard</abilityClass>
+        <abilityClass>merissu.Ability_YuyukoCard</abilityClass>
         <iconPath>Abilities/yuyukocard</iconPath>
         <cooldownTicksRange>300</cooldownTicksRange>
 		<displayOrder>1</displayOrder>
@@ -55,7 +55,7 @@
 	<AbilityDef>
 		<defName>gotodie</defName>
 		<label>寿命「通向无寿国的期票」</label>
-        <abilityClass>merissu.gotodie</abilityClass>
+		<abilityClass>merissu.Ability_Gotodie</abilityClass>
 		<description>放出幽灵凭依在敌人身上,幽灵会邀请敌人前往冥界。
 
 使用需要消耗一张符卡,幽灵全部消失的瞬间,敌人就会死亡</description>
@@ -500,7 +500,7 @@
 	<ThingDef ParentName="BaseBullet">
 		<defName>Butterfly_dayu</defName>
 		<label>大玉</label>
-		<thingClass>merissu.yuyukobullets</thingClass>
+		<thingClass>merissu.Bullet_Yuyuko</thingClass>
 		<graphicData>
 			<texPath>Projectiles/Butterfly_dayu</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

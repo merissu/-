@@ -8,7 +8,7 @@ using Verse.Sound;
 
 namespace merissu
 {
-    public class fourfoldbarrier : Ability
+    public class Ability_FourfoldBarrier : Ability
     {
         private const int MaxTargets = 20;
         private const int PullRange = 9999;
@@ -17,9 +17,9 @@ namespace merissu
 
         private const float PowerCost = 1.0f;
         private static readonly string PowerHediffName = "FullPower";
-        public fourfoldbarrier() : base() { }
+        public Ability_FourfoldBarrier() : base() { }
 
-        public fourfoldbarrier(Pawn pawn, AbilityDef def) : base(pawn, def) { }
+        public Ability_FourfoldBarrier(Pawn pawn, AbilityDef def) : base(pawn, def) { }
 
         public override AcceptanceReport CanCast
         {

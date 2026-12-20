@@ -20,7 +20,7 @@ namespace merissu
 
     public class CompAbilityEffect_MaoyuDashHit : CompAbilityEffect
     {
-        private CompProperties_AbilityMaoyuDashHit Props => (CompProperties_AbilityMaoyuDashHit)props;
+        private new CompProperties_AbilityMaoyuDashHit Props => (CompProperties_AbilityMaoyuDashHit)props;
 
         public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
         {

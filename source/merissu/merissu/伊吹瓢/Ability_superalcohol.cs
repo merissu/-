@@ -31,7 +31,6 @@ namespace merissu
             Vector3 dir = (targetPos - casterPos).normalized;
 
             int burstCount = 60;
-            int ticksBetweenShots = 2;
 
             for (int i = 0; i < burstCount; i++)
             {

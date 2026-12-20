@@ -4,8 +4,6 @@ namespace merissu
 {
     public class HediffComp_AddSeverityToOther : HediffComp
     {
-        private int lastTick = -1;
-
         public HediffCompProperties_AddSeverityToOther Props =>
             (HediffCompProperties_AddSeverityToOther)props;
 

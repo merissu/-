@@ -9,7 +9,7 @@ namespace merissu
     {
         public const float VanillaHeight = 0.6f;
 
-        public const bool DebugHeight = false;
+        public static readonly bool DebugHeight = false;
 
         public static float GetHeight(Pawn pawn)
         {

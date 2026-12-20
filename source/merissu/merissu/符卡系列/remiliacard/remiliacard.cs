@@ -3,11 +3,11 @@ using Verse;
 
 namespace merissu
 {
-    public class remiliacard : Ability
+    public class Ability_RemiliaCard : Ability
     {
-        public remiliacard() : base() { }
+        public Ability_RemiliaCard() : base() { }
 
-        public remiliacard(Pawn pawn, AbilityDef def) : base(pawn, def)
+        public Ability_RemiliaCard(Pawn pawn, AbilityDef def) : base(pawn, def)
         {
         }
 

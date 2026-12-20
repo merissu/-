@@ -15,7 +15,7 @@ namespace merissu
     }
     public class CompAbilityEffect_PlaySound : CompAbilityEffect
     {
-        public CompProperties_AbilityPlaySound Props =>
+        public new CompProperties_AbilityPlaySound Props =>
             (CompProperties_AbilityPlaySound)props;
 
         public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)

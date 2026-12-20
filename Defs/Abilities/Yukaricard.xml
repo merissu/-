@@ -52,10 +52,10 @@
 		</comps>
     </HediffDef>
 
-    <AbilityDef>
+	<AbilityDef>
 		<defName>fourfoldbarrier</defName>
 		<label>境符「四重结界」</label>
-        <abilityClass>merissu.fourfoldbarrier</abilityClass>
+		<abilityClass>merissu.Ability_FourfoldBarrier</abilityClass>
 		<description>重复叠加数个结界构成攻击性防壁伤害近处的敌人。
 
 需要消耗一张符卡,其影响范围不容小视,使用时会先将地图上的敌人隙间到范围内然后展开结界进行打击</description>

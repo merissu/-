@@ -232,7 +232,6 @@ namespace merissu
     public class Thing_AutumnBladeTrail : Thing
     {
         public Vector3 exactPosition;
-        private float angle = 0f;
         private int age = 0;
         private const int MaxAge = 30;
 

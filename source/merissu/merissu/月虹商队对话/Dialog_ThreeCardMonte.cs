@@ -28,7 +28,7 @@ namespace merissu
         private float shuffleTimeLeft;
         private float initialShuffleTime; 
         private List<int> currentMapping = new List<int>();
-        private int swapA = -1, swapB = -1;
+        private int swapA = -1;
         private float targetSwapDuration; 
         private const float StartSwapDuration = 0.6f; 
         private int totalCards;
@@ -208,8 +208,6 @@ namespace merissu
             public float side; 
         }
         private List<SwapTask> activeSwaps = new List<SwapTask>();
-        private int lastSwapA = -1;
-        private int lastSwapB = -1;
         private int shuffleCount = 0;
         private void UpdateShuffle(float dt)
         {

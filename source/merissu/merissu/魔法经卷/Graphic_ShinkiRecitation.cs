@@ -8,7 +8,7 @@ namespace merissu
     public class Graphic_ShinkiRecitation : Graphic
     {
         private Material[] frameMaterials;
-        private Vector3 drawSize;
+        private Vector3 recitationDrawSize;
 
         public override Material MatSingle => frameMaterials[0];
 
@@ -18,7 +18,7 @@ namespace merissu
             path = req.path;
             color = data.color;
             colorTwo = data.colorTwo;
-            drawSize = data.drawSize;
+            recitationDrawSize = data.drawSize;
 
             var textures = ContentFinder<Texture2D>.GetAllInFolder("Other/ShinkiRecitation")
                 .OrderBy(t => t.name)
@@ -48,7 +48,7 @@ namespace merissu
 
             Graphics.DrawMesh(
                 MeshPool.plane10,
-                Matrix4x4.TRS(loc, Quaternion.identity, new Vector3(drawSize.x, 1f, drawSize.y)),
+                Matrix4x4.TRS(loc, Quaternion.identity, new Vector3(recitationDrawSize.x, 1f, recitationDrawSize.y)),
                 frameMaterials[frame],
                 0
             );

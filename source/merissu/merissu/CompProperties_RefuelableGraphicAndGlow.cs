@@ -67,7 +67,7 @@ namespace merissu
     {
         private bool needInitialRefresh = true;
 
-        public CompProperties_RefuelableGraphicAndGlow Props =>
+        public new CompProperties_RefuelableGraphicAndGlow Props =>
             (CompProperties_RefuelableGraphicAndGlow)props;
 
         private CompRefuelable Refuelable =>

@@ -242,20 +242,6 @@ namespace merissu
                 yield return new Gizmo_YugiCupStatus { cup = cupComp };
             }
 
-            bool hasAlcohol = false;
-            if (pawn.inventory != null)
-            {
-                for (int i = 0; i < pawn.inventory.innerContainer.Count; i++)
-                {
-                    Thing thing = pawn.inventory.innerContainer[i];
-                    if (thing != null && thing.stackCount > 0 && HasAlcoholDrugComp(thing.def))
-                    {
-                        hasAlcohol = true;
-                        break;
-                    }
-                }
-            }
-
             yield return new Command_Action
             {
                 defaultLabel = "转化大吟酿",

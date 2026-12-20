@@ -47,7 +47,7 @@ namespace merissu
         {
             if (map == null || TargetHediff == null || Props == null) return;
 
-            List<Pawn> allPawns = map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> allPawns = map.mapPawns.AllPawnsSpawned;
             HashSet<Pawn> targetEnemies = new HashSet<Pawn>();
 
             if (!Props.applyToAllEnemies)

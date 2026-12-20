@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace merissu
 {
-    public class yuyukobullets : Bullet
+    public class Bullet_Yuyuko : Bullet
     {
         protected override void Tick()
         {

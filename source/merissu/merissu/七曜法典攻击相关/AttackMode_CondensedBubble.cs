@@ -20,7 +20,6 @@ namespace merissu
     public class Projectile_CondensedBubble : Projectile
     {
         private int tickCounter = 0;
-        private Pawn caster;
 
         public int Generation
         {

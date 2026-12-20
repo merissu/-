@@ -80,8 +80,6 @@ namespace merissu
 
         public class Stance_DeadButterfly : Stance_Busy
         {
-            private Pawn pawnRef;
-
             public Stance_DeadButterfly() { }
 
             public Stance_DeadButterfly(int ticks)

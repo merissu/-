@@ -16,7 +16,7 @@ namespace merissu
 
     public class CompUseEffect_TriggerRaidWithLock : CompUseEffect
     {
-        public CompProperties_UseEffect_TriggerRaidWithLock Props => (CompProperties_UseEffect_TriggerRaidWithLock)this.props;
+        public new CompProperties_UseEffect_TriggerRaidWithLock Props => (CompProperties_UseEffect_TriggerRaidWithLock)this.props;
 
         public override void DoEffect(Pawn usedBy)
         {

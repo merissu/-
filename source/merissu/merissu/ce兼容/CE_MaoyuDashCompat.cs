@@ -41,6 +41,7 @@ namespace merissu
             }
             catch (Exception ex)
             {
+                Log.Warning("[Merissu CE] Failed to apply Maoyu dash compatibility patch: " + ex);
             }
         }
 

@@ -238,8 +238,6 @@ namespace merissu
                     2.0f
                 );
 
-                Patch_MapEdgeClipDrawer_DrawClippers.ClearCache();
-
                 l.Gap(20f);
 
                 Text.Font = GameFont.Tiny;
@@ -334,6 +332,9 @@ namespace merissu
         public Material east;
         public Material north;
         public Material south;
+        public float sideUV;
+        public float topBottomUV;
+        public float aspect;
     }
 
     // ============================================================
@@ -348,7 +349,25 @@ namespace merissu
 
         public static void ClearCache()
         {
+            foreach (BackdropMatSet mats in Cache.Values)
+            {
+                DestroyMaterials(mats);
+            }
+
             Cache.Clear();
+        }
+
+        private static void DestroyMaterials(BackdropMatSet mats)
+        {
+            if (mats == null)
+            {
+                return;
+            }
+
+            if (mats.west != null) UnityEngine.Object.Destroy(mats.west);
+            if (mats.east != null) UnityEngine.Object.Destroy(mats.east);
+            if (mats.north != null) UnityEngine.Object.Destroy(mats.north);
+            if (mats.south != null) UnityEngine.Object.Destroy(mats.south);
         }
 
         public static bool Prefix(Map map)
@@ -378,22 +397,6 @@ namespace merissu
 
         private static BackdropMatSet GetOrCreate(WeatherBackdropExtension ext)
         {
-            if (!WeatherBackdropMod.settings.debugMode &&
-                Cache.TryGetValue(ext, out var cached))
-            {
-                return cached;
-            }
-
-            Texture2D tex = ContentFinder<Texture2D>.Get(
-                ext.texturePath,
-                false
-            );
-
-            if (tex == null)
-            {
-                return null;
-            }
-
             float sideUV = WeatherBackdropMod.settings.debugMode
                 ? WeatherBackdropMod.settings.sideUVWidth
                 : ext.sideWidthPercent;
@@ -405,6 +408,29 @@ namespace merissu
             float aspect = WeatherBackdropMod.settings.debugMode
                 ? WeatherBackdropMod.settings.viewAspect
                 : ext.viewAspectHOverW;
+
+            if (Cache.TryGetValue(ext, out var cached))
+            {
+                if (cached.sideUV == sideUV
+                    && cached.topBottomUV == tbUV
+                    && cached.aspect == aspect)
+                {
+                    return cached;
+                }
+
+                DestroyMaterials(cached);
+                Cache.Remove(ext);
+            }
+
+            Texture2D tex = ContentFinder<Texture2D>.Get(
+                ext.texturePath,
+                false
+            );
+
+            if (tex == null)
+            {
+                return null;
+            }
 
             Rect uv = BuildTrimmedUV(
                 ext,
@@ -426,7 +452,12 @@ namespace merissu
             Color c = ext.tint;
             c.a *= Mathf.Clamp01(ext.alpha);
 
-            var set = new BackdropMatSet();
+            var set = new BackdropMatSet
+            {
+                sideUV = sideUV,
+                topBottomUV = tbUV,
+                aspect = aspect
+            };
 
             set.north = MakeMat(
                 tex,
@@ -452,11 +483,7 @@ namespace merissu
                 SubRect(uv, 1f - sideUV, tbUV, sideUV, midH)
             );
 
-            if (!WeatherBackdropMod.settings.debugMode)
-            {
-                Cache[ext] = set;
-            }
-
+            Cache[ext] = set;
             return set;
         }
 

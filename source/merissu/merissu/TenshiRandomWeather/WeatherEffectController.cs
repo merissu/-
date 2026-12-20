@@ -138,11 +138,18 @@ namespace merissu
 
         private void StartWeatherMusic(WeatherMusicExtension ext)
         {
-            if (string.IsNullOrEmpty(ext.clipPath)) return;
+            if (string.IsNullOrEmpty(ext.clipPath))
+            {
+                StopWeatherMusic(false);
+                return;
+            }
 
             AudioClip clip = ContentFinder<AudioClip>.Get(ext.clipPath, false);
-            if (clip == null) return;
-
+            if (clip == null)
+            {
+                StopWeatherMusic(false);
+                return;
+            }
 
             currentMusicExt = ext;
             isMusicFadingOut = false;
@@ -179,6 +186,7 @@ namespace merissu
             {
                 musicFadeOutTimer += Time.unscaledDeltaTime;
                 float duration = currentMusicExt?.fadeOutSeconds ?? 1.5f;
+                duration = Mathf.Max(0.01f, duration);
                 float p = Mathf.Clamp01(musicFadeOutTimer / duration);
 
                 weatherMusicSource.volume = Mathf.Lerp(musicFadeStartVolume, 0f, p);
@@ -215,7 +223,8 @@ namespace merissu
         private void DrawDayOverlay()
         {
             Map map = Find.CurrentMap;
-            if (map == null || map.weatherManager.curWeather.defName != SpecialVisualWeather) return;
+            WeatherDef weather = map?.weatherManager?.curWeather;
+            if (weather == null || weather.defName != SpecialVisualWeather) return;
             float glowAlpha = map.skyManager.CurSkyGlow;
             if (glowAlpha <= 0.02f) return;
             if (dayOverlayTex == null)
@@ -238,7 +247,8 @@ namespace merissu
         private void DrawSunBeams()
         {
             Map map = Find.CurrentMap;
-            if (map == null || map.weatherManager.curWeather.defName != SpecialVisualWeather || map.skyManager.CurSkyGlow < 0.5f)
+            WeatherDef weather = map?.weatherManager?.curWeather;
+            if (weather == null || weather.defName != SpecialVisualWeather || map.skyManager.CurSkyGlow < 0.5f)
             {
                 beams.Clear();
                 return;
