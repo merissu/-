@@ -198,7 +198,7 @@
     <label>敲下五寸钉</label>
     <description>把你帕露帕露掉！</description>
     <abilityClass>TouhouExpansion.Ability_Parsee_NailStrike</abilityClass>
-    <cooldownTicksRange>45</cooldownTicksRange>
+    <cooldownTicksRange>15</cooldownTicksRange>
     <targetRequired>false</targetRequired>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <verbProperties>
